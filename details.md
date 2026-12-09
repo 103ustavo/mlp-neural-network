@@ -27,9 +27,22 @@ With respect to the parameters (weights, biases, learning rate and epochs) they 
 ## First steps
 
 Given 1 batch of 4 examples of input:
-$$x=\begin{bmatrix}0 & 0 \\0 & 1 \\1 & 0 \\1 & 1\end{bmatrix}$$
+
+$$x=\begin{bmatrix}
+0 & 0 \\ 
+0 & 1 \\
+1 & 0 \\ 
+1 & 1
+\end{bmatrix}$$
+
 Expected output:
-$$y=\begin{bmatrix}0  \\1 \\1 \\0 \end{bmatrix}$$
+
+$$y=\begin{bmatrix}
+0 \\
+1 \\
+1 \\ 
+0
+\end{bmatrix}$$
 
 Each neuron will compute: $$z=(x*w)+b$$
 
@@ -48,41 +61,55 @@ After setting the input data and expected output, the forward propagation begins
 - **$a_1$** = activation of hidden layer;
 - **$a_2$** = activation of output layer
 
-$$
-z_1=
+$$z_1=
 \begin{bmatrix}
-0 & 0 \\0 & 1 \\1 & 0 \\1 & 1
+0 & 0 \\
+0 & 1 \\
+1 & 0 \\
+1 & 1
 \end{bmatrix}_{x} *
-\begin{bmatrix}w_{11} & w_{12} & w_{13} & w_{14}\\w_{21} & w_{22} & w_{23} & w_{24}
+\begin{bmatrix}w_{11} & w_{12} & w_{13} & w_{14}\\
+w_{21} & w_{22} & w_{23} & w_{24}
 \end{bmatrix}_{w_1} +
-\begin{bmatrix}b_{11} & b_{12} & b_{13} & b_{14}
-\end{bmatrix}_{b_1}
+\begin{bmatrix} b_{11} & b_{12} & b_{13} & b_{14} \end{bmatrix}_{b_1}
 $$
 
-$$
-z_1=
+$$z_1=
 \begin{bmatrix}
-(0*w_{11})+(0*w_{21}) & (0*w_{12})+(0*w_{22}) & (0*w_{13})+(0*w_{23}) & (0*w_{14})+(0*w_{24})\\ (0*w_{11})+(1*w_{21}) & (0*w_{12})+(1*w_{22}) & (0*w_{13})+(1*w_{23}) & (0*w_{14})+(1*w_{24})\\ (1*w_{11})+(0*w_{21}) & (1*w_{12})+(0*w_{22}) & (1*w_{13})+(0*w_{23}) & (1*w_{14})+(0*w_{24})\\ (1*w_{11})+(1*w_{21}) & (1*w_{12})+(1*w_{22}) & (1*w_{13})+(1*w_{23}) & (1*w_{14})+(1*w_{24})\\
-\end{bmatrix} +
-\begin{bmatrix}b_{11} & b_{12} & b_{13} & b_{14}
-\end{bmatrix}_{b_1}
+({0}*w_{11})+({0}*w_{21}) & ({0}*w_{12})+({0}*w_{22}) & ({0}*w_{13})+({0}*w_{23}) & ({0}*w_{14})+({0}*w_{24})\\ 
+({0}*w_{11})+({1}*w_{21}) & ({0}*w_{12})+({1}*w_{22}) & ({0}*w_{13})+({1}*w_{23}) & ({0}*w_{14})+({1}*w_{24})\\
+({1}*w_{11})+({0}*w_{21}) & ({1}*w_{12})+({0}*w_{22}) & ({1}*w_{13})+({0}*w_{23}) & ({1}*w_{14})+({0}*w_{24})\\ 
+({1}*w_{11})+({1}*w_{21}) & ({1}*w_{12})+({1}*w_{22}) & ({1}*w_{13})+({1}*w_{23}) & ({1}*w_{14})+({1}*w_{24})\\
+\end{bmatrix} + 
+\begin{bmatrix}b_{11} & b_{12} & b_{13} & b_{14} \end{bmatrix}_{b_1}
 $$
 
 $$a_1=\text{Leaky ReLU}(z_1)$$
 $$z_2=\begin{bmatrix}
-a_{11} & a_{12} & a_{13} & a_{14}\\ a_{21} & a_{22} & a_{23} & a_{24}\\ a_{31} & a_{32} & a_{33} & a_{34}\\ a_{41} & a_{42} & a_{43} & a_{44}\\
+a_{11} & a_{12} & a_{13} & a_{14}\\
+a_{21} & a_{22} & a_{23} & a_{24}\\ 
+a_{31} & a_{32} & a_{33} & a_{34}\\ 
+a_{41} & a_{42} & a_{43} & a_{44}\\
 \end{bmatrix}_{a_1} *
-\begin{bmatrix}w_{11} \\ w_{21} \\ w_{31} \\ w_{41}
+\begin{bmatrix}w_{11} \\ 
+w_{21} \\
+w_{31} \\ 
+w_{41}
 \end{bmatrix}_{w_2} +
 \begin{bmatrix}b_{11}
 \end{bmatrix}_{b_2}$$
+
 $$z_2=
 \begin{bmatrix}
-((a_{11}*w_{11})+(a_{12}*w_{21})+(a_{13}*w_{31})+(a_{14}*w_{41})) \\ ((a_{21}*w_{11})+(a_{22}*w_{21})+(a_{23}*w_{31})+(a_{24}*w_{41})) \\ ((a_{31}*w_{11})+(a_{32}*w_{21})+(a_{33}*w_{31})+(a_{34}*w_{41})) \\ ((a_{41}*w_{11})+(a_{42}*w_{21})+(a_{43}*w_{31})+(a_{44}*w_{41}))
+((a_{11}*w_{11})+(a_{12}*w_{21})+(a_{13}*w_{31})+(a_{14}*w_{41})) \\ 
+((a_{21}*w_{11})+(a_{22}*w_{21})+(a_{23}*w_{31})+(a_{24}*w_{41})) \\ 
+((a_{31}*w_{11})+(a_{32}*w_{21})+(a_{33}*w_{31})+(a_{34}*w_{41})) \\ 
+((a_{41}*w_{11})+(a_{42}*w_{21})+(a_{43}*w_{31})+(a_{44}*w_{41}))
 \end{bmatrix}+
 \begin{bmatrix}b_{11}
 \end{bmatrix}_{b_2}$$
 $$a_2=\text{Sigmoid}(z_2)$$
+
 Once forward propagation is done, $a_2$ is the predicted output given by the neural network.
 
 I know the denotation for activation function is called by $\sigma$, but I prefer to explicitly denote the activation function name itself.
@@ -111,10 +138,14 @@ Using partial derivatives, it is possible to know how each node/weight/bias carr
 - Expected output: $y$
 - Predicted output: $\hat{y}$ ($\hat{y}=a_2$)
 
-$$\frac{\partial{L}}{\partial{a_2}}\rightarrow\frac{\partial{L}}{\begin{array}{}\partial{z_2} \\ \downarrow \\ \Large{\frac{\partial{L}}{\partial{w_2}}}\end{array}}\rightarrow\frac{\partial{L}}{\partial{a_1}}\rightarrow\frac{\partial{L}}{\partial{z_1}}\rightarrow\frac{\partial{L}}{\partial{w_1}}$$
+$$\frac{\partial{L}}{\partial{a_2}}\rightarrow\frac{\partial{L}}{\begin{array}{}\partial{z_2} \\ 
+\downarrow \\
+\Large{\frac{\partial{L}}{\partial{w_2}}}\end{array}}\rightarrow\frac{\partial{L}}{\partial{a_1}}\rightarrow\frac{\partial{L}}{\partial{z_1}}\rightarrow\frac{\partial{L}}{\partial{w_1}}$$
+
 "Note: computing the gradients of pre-activation with respect of the layer's input (this case, the output layer) we get the output layer's weights gradient, not being necessary for backpropagate to the hidden layer."
 
 The calculations:
+
 $$\frac{\partial{L}}{\partial{a_2}}=(\hat{y}-y)$$
 $$\frac{\partial{L}}{\partial{z_2}}=\frac{\partial{L}}{\partial{a_2}}\bigodot\text{Derivative Sigmoid}(\hat{y})$$
 $$\frac{\partial{L}}{\partial{w_2}}={a_1^T}@\frac{\partial{L}}{\partial{z_2}}$$
@@ -125,6 +156,7 @@ $$\frac{\partial{L}}{\partial{w_1}}=x^T@\frac{\partial{L}}{\partial{z_1}}$$
 $$\frac{\partial{L}}{\partial{b_1}}=\sum_{rows}\frac{\partial{L}}{\partial{z_1}}$$
 
 The shape of the matrices:
+
 $$\frac{\partial{L}}{\partial{a_2}}\Rightarrow(4x1)$$
 $$\frac{\partial{L}}{\partial{z_2}}\Rightarrow(4x1)\bigodot(4x1)$$
 $$\frac{\partial{L}}{\partial{w_2}}\Rightarrow(4x4)@(4x1)$$
@@ -147,10 +179,12 @@ $$b_{new}=b_{old}-\eta*\frac{\partial{L}}{\partial{b}}$$
 Apply these formulas respectively to the weights and biases of the layers.
 
 Hidden layer:
+
 $$w_1=w_1-\eta*\frac{\partial{L}}{\partial{w_1}}$$
 $$b_1=b_1-\eta*\frac{\partial{L}}{\partial{b_1}}$$
 
 Output layer:
+
 $$w_2=w_2-\eta*\frac{\partial{L}}{\partial{w_2}}$$
 $$b_2=b_2-\eta*\frac{\partial{L}}{\partial{b_2}}$$
 
